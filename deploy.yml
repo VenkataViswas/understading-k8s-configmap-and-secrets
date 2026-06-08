@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: configmapdemo
-  labels:
-    app: fastapi
 spec:
   replicas: 2
   selector:
@@ -17,30 +15,23 @@ spec:
       containers:
       - name: fast-api-pod
         image: venkataviswas/fastapi-config-secret-demo:latest
-        env:
-        - name: PORT
-          valueFrom:
-            configMapKeyRef:
-              name: myconfigmap
-              key: PORT
 
-        - name: DB_URL
-          valueFrom:
-            configMapKeyRef:
-              name: myconfigmap
-              key: DB_URL
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config
 
-        - name: DB_USERNAME
-          valueFrom:
-            secretKeyRef:
-              name: mysecret
-              key: DB_USERNAME
-
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: mysecret
-              key: DB_PASSWORD
+        - name: secret-volume
+          mountPath: /etc/secret
+          readOnly: true
 
         ports:
         - containerPort: 8000
+
+      volumes:
+      - name: config-volume
+        configMap:
+          name: myconfigmap
+
+      - name: secret-volume
+        secret:
+          secretName: mysecret

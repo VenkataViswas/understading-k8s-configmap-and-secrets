@@ -6,4 +6,4 @@ data:
   username: "k8s-admin"
   access_level: "1"
   PORT: "8000"
-  DB_URL: "postgresql://localhost:5432/mydb"
+  DB_URL: "verification fo the volume mount "
