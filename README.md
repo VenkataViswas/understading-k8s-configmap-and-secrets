@@ -36,46 +36,39 @@ The exact files may vary between branches depending on the demonstration.
 
 ## Branches
 
-This repository contains **two branches**, each focusing on a different approach.
+This repository contains **two branches**, each demonstrating a different way of working with Kubernetes ConfigMaps and Secrets.
 
-### 1. Main Branch
+### Branch 1: Environment Variables Approach
 
-The `main` branch demonstrates the use of:
+This branch shows how ConfigMaps and Secrets can be injected into a container as environment variables.
 
-* Kubernetes ConfigMaps
-* Kubernetes Secrets
-* Environment variable injection
-* Application deployment using Kubernetes manifests
+Topics covered:
 
-Use this branch to understand the basic concepts and implementation.
+* Creating ConfigMaps
+* Creating Secrets
+* Referencing ConfigMaps in Deployments
+* Referencing Secrets in Deployments
+* Accessing values through environment variables
 
----
+### Branch 2: Volume Mount Approach
 
-### 2. Volume-Mount Branch
+This branch demonstrates how ConfigMaps and Secrets can be mounted as files inside a container.
 
-The second branch demonstrates how to use:
+Topics covered:
 
-* ConfigMaps as mounted files
-* Secrets as mounted files
-* Volume mounts inside containers
-* Reading configuration directly from files
+* Mounting ConfigMaps as volumes
+* Mounting Secrets as volumes
+* Reading configuration from files
+* Managing application configuration using mounted resources
 
-This approach is commonly used when applications expect configuration files rather than environment variables.
+### Why Two Approaches?
 
-Switch to the branch using:
+Kubernetes provides multiple ways to provide configuration to applications:
 
-```bash
-git checkout <branch-name>
-```
+* **Environment Variables** are simple and commonly used for application settings.
+* **Volume Mounts** are useful when applications expect configuration files or certificates.
 
-View all available branches:
-
-```bash
-git branch -a
-```
-
----
-
+This repository demonstrates both approaches to help understand when and how each method can be used.
 ## What is a ConfigMap?
 
 A ConfigMap stores non-sensitive configuration data in key-value format.
